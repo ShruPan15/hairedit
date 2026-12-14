@@ -78,7 +78,7 @@ export default async function Salons({ searchParams }: { searchParams: Promise<{
     [owner ? null : u.salon_id],
   );
   const hours = await q<{ salon_id: string; weekday: number; opens: string; closes: string }>("select salon_id, weekday, to_char(opens,'HH24:MI') opens, to_char(closes,'HH24:MI') closes from salon_hours");
-  const closures = await q<{ id: string; salon_id: string; day: string; reason: string | null }>("select id, salon_id, to_char(day,'YYYY-MM-DD') day, reason from salon_closures where day >= current_date - 1 order by day");
+  const closures = await q<{ id: string; salon_id: string; day: string; reason: string | null }>("select id, salon_id, to_char(day,'YYYY-MM-DD') as day, reason from salon_closures where day >= current_date - 1 order by day");
 
   return (
     <>

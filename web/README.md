@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hair Edit website
 
-## Getting Started
+The salon website, booking and shop, with a staff admin area. It is built with Next.js and a Postgres database.
 
-First, run the development server:
+## What lives where
+
+| Area | Path |
+|---|---|
+| Public pages | `app/(site)/` |
+| Admin (staff sign-in) | `app/admin/` |
+| Booking rules: no overlaps, deposits, 24-hour window, strand test | `lib/booking.ts`, `lib/rules.ts` |
+| Shop: server-side prices, member discounts, stock | `lib/shop.ts` |
+| Payments (Razorpay, plus a test provider) | `lib/payments.ts`, `app/api/razorpay/webhook/` |
+| WhatsApp click-to-chat; a Business Platform sender can be added later | `lib/whatsapp.ts` |
+| Database schema | `db/migrations/` |
+
+Prices, offers, salons, hours, artists, products and gallery consent are all edited in **Admin**, so none of them need code changes.
+
+## Secret settings (environment variables)
+
+Set these in the hosting provider's secret settings. **Never put them in the code.**
+
+| Name | What it is |
+|---|---|
+| `DATABASE_URL` | Postgres connection string (e.g. Supabase → Project settings → Database → connection pooling URI) |
+| `APP_SECRET` | A long random string |
+| `NEXT_PUBLIC_SITE_URL` | The live address, e.g. `https://hairedit.in` |
+| `PAYMENTS_PROVIDER` | `razorpay` |
+| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | From Razorpay Dashboard → API Keys. Use **test mode** keys first. |
+| `RAZORPAY_WEBHOOK_SECRET` | From Razorpay → Webhooks. Point the webhook at `https://<site>/api/razorpay/webhook` with the `payment.captured` event. |
+| `STORAGE_DRIVER` | `supabase` in production (`local` for development) |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `STORAGE_BUCKET` | For uploaded photos. Make the bucket **private**: the site serves the files itself and checks gallery consent on every request. |
+| `OTP_SMS_WEBHOOK`, `OTP_EMAIL_WEBHOOK`, `OTP_WEBHOOK_TOKEN` | Endpoints that deliver sign-in codes by SMS and by email (e.g. MSG91, or a Supabase/Resend function). The site POSTs `{ to, code }` to them. |
+
+These are for development and testing only:
+
+| Name | What it does |
+|---|---|
+| `DEV_SHOW_OTP=1` | Shows the sign-in code on screen |
+| `PAYMENTS_PROVIDER=mock` + `ALLOW_TEST_PAYMENTS=1` | Enables the "Pay (test)" button. Both are refused in production unless set explicitly. |
+
+## First run
 
 ```bash
+npm install
+npm run db:migrate
+npm run create-owner -- owner@example.com 'a-long-password' 'Owner name'
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then sign in at `/admin/login` and fill in Settings, Salons, Services, Artists and Products.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To try the site with clearly labelled DEMO data (refused in production):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run seed:demo
+```
 
-## Learn More
+To remove the demo data:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run seed:demo -- --remove
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Tests
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`npm test` checks the "done means" rules against a real Postgres database, `hairedit_test` by default (set `TEST_DATABASE_URL` to use another).
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`npm run test:e2e` drives a running site on a 360px phone screen. It needs demo data, `DEV_SHOW_OTP=1` and test payments, and you pass it `BASE_URL`, `OWNER_EMAIL` and `OWNER_PASSWORD`.

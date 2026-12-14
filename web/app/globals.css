@@ -425,3 +425,8 @@ body:has(.admin-shell), body:has(.admin-login) { padding-bottom: 0; background: 
 .inline-form { display: inline; }
 .muted-row td { opacity: .6; }
 .admin-photos { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.confirm > summary { list-style: none; }
+.confirm > summary::-webkit-details-marker { display: none; }
+.confirm[open] > summary { display: none; }
+/* Standalone links get a full 44px touch area. */
+.empty-state a, a.p-name { display: inline-flex; align-items: center; min-height: 44px; }

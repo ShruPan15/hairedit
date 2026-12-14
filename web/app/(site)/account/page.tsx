@@ -68,10 +68,14 @@ export default async function Account({ searchParams }: { searchParams: Promise<
                   </p>
                   <div className="btn-row">
                     {free && <Link className="btn btn-outline btn-sm" href={`/account/reschedule/${b.id}`}>Reschedule</Link>}
-                    <form action={cancelAction}>
-                      <input type="hidden" name="id" value={b.id} />
-                      <button className="btn btn-outline btn-sm">{free ? "Cancel" : "Cancel (deposit kept)"}</button>
-                    </form>
+                    <details className="confirm">
+                      <summary className="btn btn-outline btn-sm">{free ? "Cancel" : "Cancel (deposit kept)"}</summary>
+                      <form action={cancelAction} className="stack" style={{ marginTop: "var(--s2)" }}>
+                        <input type="hidden" name="id" value={b.id} />
+                        <p className="hint">{free ? `Cancel ${b.code}?${b.deposit_paise ? " Your deposit will be refunded in full." : ""}` : `Cancel ${b.code}? The deposit will be kept.`}</p>
+                        <button className="btn btn-dark btn-sm">Yes, cancel booking</button>
+                      </form>
+                    </details>
                   </div>
                 </>
               )}

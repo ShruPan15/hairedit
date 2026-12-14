@@ -16,7 +16,7 @@ async function remove(form: FormData) {
 export default async function Messages() {
   await ownerOnly();
   const list = await q<{ id: string; name: string; phone: string | null; email: string | null; message: string; at: string }>(
-    "select id, name, phone, email, message, to_char(created_at at time zone 'Asia/Kolkata','DD Mon YYYY, HH12:MI am') at from contact_messages order by created_at desc limit 200",
+    "select id, name, phone, email, message, to_char(created_at at time zone 'Asia/Kolkata','DD Mon YYYY, HH12:MI am') as at from contact_messages order by created_at desc limit 200",
   );
   return (
     <>
