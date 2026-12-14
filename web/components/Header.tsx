@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
 import { Icon } from "./Icons";
 
-export function Header() {
+export function Header({ bagCount = 0 }: { bagCount?: number }) {
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -39,8 +39,9 @@ export function Header() {
         </nav>
 
         <div className="header-actions">
-          <Link href="/bag" className="icon-btn" aria-label="Bag, 0 items">
+          <Link href="/bag" className="icon-btn" aria-label={`Bag, ${bagCount} item${bagCount === 1 ? "" : "s"}`}>
             <Icon name="bag" />
+            {bagCount > 0 && <span className="header-badge" aria-hidden="true">{bagCount}</span>}
           </Link>
           <Link href="/account" className="icon-btn only-desktop" aria-label="Account">
             <Icon name="account" />

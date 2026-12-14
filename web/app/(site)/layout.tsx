@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { MobileBar } from "@/components/MobileBar";
 import { getSettings } from "@/lib/settings";
 import { salons as getSalons } from "@/lib/catalog";
+import { bagCount } from "@/lib/bag";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSettings();
@@ -19,7 +20,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <>
       <a href="#main" className="skip-link">Skip to content</a>
-      <Header />
+      <Header bagCount={await bagCount()} />
       <main id="main">{children}</main>
       <Footer settings={settings} />
       <MobileBar whatsapp={settings.whatsapp_number} />
