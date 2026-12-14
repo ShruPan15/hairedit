@@ -1,0 +1,71 @@
+"use client";
+import Link from "next/link";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { site } from "@/lib/site";
+import { Icon } from "./Icons";
+
+export function Header() {
+  const [open, setOpen] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <header className="site-header">
+      <div className="wrap header-row">
+        <button className="icon-btn only-mobile" aria-label="Open menu" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}>
+          <Icon name="menu" />
+        </button>
+
+        <Link href="/" className="brand" aria-label="Hair Edit — home">
+          <Image src="/brand/logo-light.png" alt="Hair Edit" width={1176} height={468} priority className="brand-img" />
+        </Link>
+
+        <nav className="main-nav only-desktop" aria-label="Main">
+          {site.nav.map((n) => (
+            <Link key={n.href} href={n.href}>{n.label}</Link>
+          ))}
+        </nav>
+
+        <div className="header-actions">
+          <Link href="/bag" className="icon-btn" aria-label="Bag, 0 items">
+            <Icon name="bag" />
+          </Link>
+          <Link href="/account" className="icon-btn only-desktop" aria-label="Account">
+            <Icon name="account" />
+          </Link>
+          <Link href="/book" className="btn btn-gold btn-sm only-desktop">Book now</Link>
+        </div>
+      </div>
+
+      <div id="mobile-menu" className={`drawer ${open ? "is-open" : ""}`} role="dialog" aria-modal="true" aria-label="Menu" hidden={!open}>
+        <div className="drawer-top">
+          <Image src="/brand/logo-light.png" alt="Hair Edit" width={1176} height={468} className="brand-img" />
+          <button ref={closeRef} className="icon-btn" aria-label="Close menu" onClick={() => setOpen(false)}>
+            <Icon name="close" />
+          </button>
+        </div>
+        <nav aria-label="Mobile">
+          <ul className="drawer-list">
+            {site.nav.map((n) => (
+              <li key={n.href}><Link href={n.href} onClick={() => setOpen(false)}>{n.label}</Link></li>
+            ))}
+            <li><Link href="/account" onClick={() => setOpen(false)}>Account</Link></li>
+          </ul>
+        </nav>
+        <Link href="/book" className="btn btn-gold btn-block" onClick={() => setOpen(false)}>Book now</Link>
+      </div>
+    </header>
+  );
+}
