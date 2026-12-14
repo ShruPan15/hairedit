@@ -1,12 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
-import { site } from "@/lib/site";
+import { site, orTodo } from "@/lib/site";
 import { T } from "./Todo";
 import { Icon } from "./Icons";
-import { clickToChat } from "@/lib/whatsapp";
+import { salonChatLink } from "@/lib/whatsapp";
+import type { Settings } from "@/lib/settings";
 
-export function Footer() {
-  const wa = clickToChat.link("Hello Hair Edit, I have a question.");
+export function Footer({ settings }: { settings: Settings }) {
+  const wa = salonChatLink(settings.whatsapp_number);
+  const socials = settings.social_links ?? [];
   return (
     <footer className="site-footer">
       <div className="wrap footer-grid">
@@ -30,20 +32,21 @@ export function Footer() {
             <li><Link href="/policies/cancellation">Cancellation policy</Link></li>
             <li><Link href="/policies/returns">Returns</Link></li>
             <li><Link href="/policies/privacy">Privacy</Link></li>
+            <li><Link href="/account">Your account</Link></li>
           </ul>
         </div>
         <div>
           <h2 className="footer-h">Contact</h2>
           <ul className="footer-list">
-            <li><T v={site.email} /></li>
-            <li><T v={site.whatsappNumber} /></li>
-            <li><T v={site.socials} /></li>
+            <li>{settings.contact_email ? <a href={`mailto:${settings.contact_email}`}>{settings.contact_email}</a> : <T v={orTodo(null, "Contact email")} />}</li>
+            <li>{settings.whatsapp_number ? <span>WhatsApp {settings.whatsapp_number}</span> : <T v={orTodo(null, "WhatsApp number")} />}</li>
+            {socials.length ? socials.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>) : <li><T v={orTodo(null, "Social links")} /></li>}
           </ul>
         </div>
       </div>
       <div className="wrap footer-base">
         <span>© {new Date().getFullYear()} Hair Edit</span>
-        <span>Prices in INR</span>
+        <span>Prices in INR, including taxes where applicable</span>
       </div>
     </footer>
   );

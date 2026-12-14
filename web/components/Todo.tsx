@@ -9,3 +9,13 @@ export function T({ v, className }: { v: Maybe; className?: string }) {
     </span>
   );
 }
+
+export function PageHead({ eyebrow, title, lede }: { eyebrow?: string; title: string; lede?: React.ReactNode }) {
+  return (
+    <header className="page-head">
+      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+      <h1 className="h2">{title}</h1>
+      {lede && <p className="lede">{lede}</p>}
+    </header>
+  );
+}

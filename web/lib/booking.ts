@@ -227,6 +227,11 @@ export async function startDepositPayment(bookingId: string, clientId: string) {
   if (!b || b.client_id !== clientId) throw new BookingError("NOT_FOUND", "Booking not found.");
   if (b.status !== "held" || b.deposit_paise <= 0) throw new BookingError("INVALID", "This booking has no deposit due.");
   const p = provider();
+  const existing = await one<{ provider_order_id: string }>(
+    "select provider_order_id from payments where kind = 'booking' and ref_id = $1 and status = 'created' and provider = $2 order by created_at desc limit 1",
+    [b.id, p.name],
+  );
+  if (existing) return { orderId: existing.provider_order_id, amountPaise: b.deposit_paise, provider: p.name, keyId: p.publicKey(), code: b.code };
   const { orderId } = await p.createOrder(b.deposit_paise, b.code);
   await q("insert into payments (kind, ref_id, provider, provider_order_id, amount_paise, status) values ('booking', $1, $2, $3, $4, 'created')", [
     b.id, p.name, orderId, b.deposit_paise,
@@ -241,7 +246,11 @@ export async function startDepositPayment(bookingId: string, clientId: string) {
 export async function confirmPayment(orderId: string, paymentId: string, signature: string) {
   const p = provider();
   if (!p.verify(orderId, paymentId, signature)) throw new BookingError("INVALID", "Payment could not be verified.");
+  return confirmVerifiedPayment(orderId, paymentId);
+}
 
+/** Only call after the payment was verified (checkout signature or signed webhook). */
+export async function confirmVerifiedPayment(orderId: string, paymentId: string) {
   const result = await tx(async (c) => {
     const pay = await one<{ id: string; kind: string; ref_id: string; status: string; amount_paise: number }>(
       "select id, kind, ref_id, status, amount_paise from payments where provider_order_id = $1 for update",

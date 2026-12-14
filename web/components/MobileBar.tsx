@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { Icon } from "./Icons";
-import { clickToChat } from "@/lib/whatsapp";
+import { salonChatLink } from "@/lib/whatsapp";
 
-export function MobileBar() {
-  const wa = clickToChat.link("Hello Hair Edit, I have a question.");
+export function MobileBar({ whatsapp }: { whatsapp: string | null }) {
+  const wa = salonChatLink(whatsapp);
   return (
     <nav className="mobile-bar only-mobile" aria-label="Quick actions">
       <Link href="/book" className="mb-item mb-primary"><Icon name="calendar" size={22} /><span>Book</span></Link>
