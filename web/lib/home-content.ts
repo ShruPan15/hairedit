@@ -10,6 +10,8 @@ export const home = {
   ownerYearsExperience: null as number | null,
   ownerBio: null as string | null,
   ownerPhoto: null as string | null,
+  // Demo image until Rishabh's portrait arrives: a Hair Edit stylist at work in the studio.
+  ownerDemo: "/images/demo/stylist",
   otherLocations: null as string[] | null,
   hours: null as string | null,
   phone: null as string | null,
@@ -17,22 +19,22 @@ export const home = {
 
   services: [
     {
-      n: "01", name: "Premium haircuts", icon: "scissors", href: "/services",
+      n: "01", name: "Premium haircuts", icon: "scissors", href: "/services", img: "/images/demo/cut" as string | null,
       text: "Precision cuts shaped to your hair’s texture, fall and the way you wear it every day.",
       from: null as number | null,
     },
     {
-      n: "02", name: "Hair colour", icon: "drop", href: "/services",
+      n: "02", name: "Hair colour", icon: "drop", href: "/services", img: "/images/demo/colour" as string | null,
       text: "Global colour, highlights and balayage, chosen to suit Indian skin tones and dark base colours.",
       from: null as number | null,
     },
     {
-      n: "03", name: "Ammonia-free treatments", icon: "leaf", href: "/treatments",
+      n: "03", name: "Ammonia-free treatments", icon: "leaf", href: "/treatments", img: "/images/demo/treatment" as string | null,
       text: "Ammonia-free straightening and smoothening, always starting with a free consultation and strand test.",
       from: null as number | null,
     },
     {
-      n: "04", name: "Facials", icon: "comb", href: "/services",
+      n: "04", name: "Facials", icon: "leaf", href: "/services", img: null as string | null,
       text: "Facials to complete your visit, in the same calm studio.",
       from: null as number | null,
     },
@@ -48,15 +50,15 @@ export const home = {
   ],
 
   // Senior artists: names, roles and photos to be supplied by Hair Edit.
-  artists: [null, null, null] as ({ name: string; role: string; photo: string | null } | null)[],
+  artists: [null, null, null, null] as ({ name: string; role: string; photo: string | null } | null)[],
 
   // Real client reviews only, added with permission.
   testimonials: [] as { quote: string; name: string }[],
 
   studio: [
-    { src: "/images/salon/studio-mirrors", w: 1600, h: 1200, alt: "Hair Edit studio: arched mirrors, olive-green chairs and palms" },
-    { src: "/images/salon/reception", w: 1500, h: 2000, alt: "The Hair Edit reception desk with the gold logo" },
-    { src: "/images/salon/wash-lounge", w: 1500, h: 2000, alt: "Wash lounge with olive-green reclining chairs" },
-    { src: "/images/salon/product-arch", w: 1500, h: 2000, alt: "Glass shelves of hair care products in an arched alcove" },
+    { src: "/images/salon/studio-mirrors", w: 1080, h: 1330, alt: "Hair Edit studio: arched mirrors, olive-green chairs and palms" },
+    { src: "/images/salon/wash-lounge", w: 1400, h: 933, alt: "Wash lounge with olive-green reclining chairs" },
+    { src: "/images/salon/reception", w: 810, h: 1080, alt: "The Hair Edit reception desk with the gold logo" },
+    { src: "/images/salon/product-arch", w: 830, h: 1110, alt: "Glass shelves of hair care products in an arched alcove" },
   ],
 };

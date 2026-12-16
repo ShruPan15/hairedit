@@ -29,7 +29,7 @@ export function Header({ bagCount = 0, instagram = null }: { bagCount?: number; 
         </button>
 
         <Link href="/" className="brand" aria-label="Hair Edit — home">
-          <Image src="/brand/logo-olive.png" alt="Hair Edit" width={1176} height={468} priority className="brand-img" />
+          <Image src="/brand/logo-light.png" alt="Hair Edit" width={1176} height={468} priority className="brand-img" />
         </Link>
 
         <nav className="main-nav only-desktop" aria-label="Main">
@@ -51,7 +51,7 @@ export function Header({ bagCount = 0, instagram = null }: { bagCount?: number; 
           <Link href="/account" className="icon-btn only-desktop" aria-label="Account">
             <Icon name="account" />
           </Link>
-          <Link href="/book" className="btn btn-dark btn-sm only-desktop">Book now</Link>
+          <Link href="/book" className="btn btn-gold btn-sm only-desktop">Book now</Link>
         </div>
       </div>
 

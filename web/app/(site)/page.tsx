@@ -52,11 +52,10 @@ export default async function Home() {
           <div className="h-hero-copy">
             <p className="h-eyebrow">Hair Edit · {home.location}</p>
             <h1 className="h-display">
-              Eighty years of <em>hair artistry,</em> edited for today.
+              Hair, <em>beautifully</em> edited.
             </h1>
             <p className="h-lede">
-              A calm studio on Vasna–Bhayli Road for precision cuts, considered colour and ammonia-free treatments,
-              led by {home.owner}.
+              Precision cuts, considered colour and ammonia-free treatments in a calm studio on Vasna–Bhayli Road.
             </p>
             <div className="h-actions">
               <Link className="btn btn-olive" href="/book">Book an appointment</Link>
@@ -68,7 +67,7 @@ export default async function Home() {
             <img src="/images/mood/hero-portrait.webp" srcSet="/images/mood/hero-portrait-sm.webp 600w, /images/mood/hero-portrait.webp 880w"
               sizes="(min-width: 900px) 460px, 78vw" width={880} height={1168} fetchPriority="high"
               alt="A woman with long, glossy brown hair with soft caramel tones, in warm window light" />
-            <p className="h-seal" aria-hidden="true"><span>A legacy of</span><strong>{home.legacyYears}</strong><span>years</span></p>
+            <p className="h-seal"><span className="h-seal-ring" aria-hidden="true" /><span className="h-seal-top">A legacy of</span><strong>{home.legacyYears}</strong><span className="h-seal-bot">years</span></p>
           </figure>
         </div>
       </section>
@@ -89,36 +88,61 @@ export default async function Home() {
 
       {/* ── Services ── */}
       <section className="h-section h-services" id="our-services">
-        <div className="h-wrap h-split">
-          <figure className="h-services-img">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/mood/colour-gloss.webp" srcSet="/images/mood/colour-gloss-sm.webp 600w, /images/mood/colour-gloss.webp 880w"
-              sizes="(min-width: 900px) 40vw, 100vw" width={880} height={1168} loading="lazy"
-              alt="Very long, glossy dark-brown hair seen from behind" />
-          </figure>
-          <div>
-            <p className="h-eyebrow">Services</p>
-            <h2 className="h-h2">Every service, <em>considered.</em></h2>
-            <ol className="h-svc-list">
-              {home.services.map((s) => (
-                <li key={s.n}>
-                  <Link href={s.href} className="h-svc">
-                    <span className="h-svc-n">{s.n}</span>
-                    <span className="h-svc-body">
-                      <span className="h-svc-name">{s.name}</span>
-                      <span className="h-svc-text">{s.text}</span>
-                      <span className="h-svc-price">From {s.from ? inr(s.from) : <T v={TODO("price")} />}</span>
-                    </span>
-                    <Icon name="arrow" size={20} className="h-svc-arrow" />
-                  </Link>
-                </li>
-              ))}
-            </ol>
-            <div className="h-actions">
-              <Link className="btn btn-olive" href="/services">All services &amp; prices</Link>
-              <Link className="h-link" href="/book?service=consultation">Free consultation <Icon name="arrow" size={18} /></Link>
+        <div className="h-wrap">
+          <div className="h-head-row">
+            <div>
+              <p className="h-eyebrow">Services</p>
+              <h2 className="h-h2">Every service, <em>considered.</em></h2>
             </div>
+            <Link className="h-link" href="/book?service=consultation">Free consultation <Icon name="arrow" size={18} /></Link>
           </div>
+          <ul className="h-cards">
+            {home.services.map((s) => (
+              <li key={s.n}>
+                <Link href={s.href} className="h-card">
+                  <figure className="h-card-img">
+                    {s.img ? (
+                      <>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={`${s.img}-sm.webp`} width={640} height={800} alt="" loading="lazy" decoding="async" />
+                        <figcaption className="h-demo-tag">Demo image</figcaption>
+                      </>
+                    ) : (
+                      <span className="h-photo-todo"><T v={TODO("image")} /></span>
+                    )}
+                  </figure>
+                  <span className="h-card-body">
+                    <span className="h-svc-n">{s.n}</span>
+                    <span className="h-svc-name">{s.name}</span>
+                    <span className="h-svc-text">{s.text}</span>
+                    <span className="h-card-foot">
+                      <span className="h-svc-price">From {s.from ? inr(s.from) : <T v={TODO("price")} />}</span>
+                      <Icon name="arrow" size={20} className="h-svc-arrow" />
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="h-actions h-center">
+            <Link className="btn btn-olive" href="/services">All services &amp; prices</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Films ── */}
+      <section className="h-section h-films" id="films">
+        <div className="h-wrap">
+          <div className="h-head-row">
+            <div>
+              <p className="h-eyebrow">From the studio floor</p>
+              <h2 className="h-h2">Watch the <em>work.</em></h2>
+            </div>
+            <InstaBtn className="btn btn-line-light" />
+          </div>
+        </div>
+        <div className="h-reel" tabIndex={0} aria-label="Videos from the Hair Edit studio">
+          {home.videos.map((v) => <VideoCard key={v.id} id={v.id} title={v.title} />)}
         </div>
       </section>
 
@@ -130,7 +154,12 @@ export default async function Home() {
               // eslint-disable-next-line @next/next/no-img-element
               <img src={home.ownerPhoto} alt={home.owner} loading="lazy" />
             ) : (
-              <div className="h-photo-todo"><span>Portrait of {home.owner}</span><T v={TODO("photo to come")} /></div>
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`${home.ownerDemo}.webp`} width={480} height={640} loading="lazy" decoding="async"
+                  alt="A stylist at work in a salon (demo image)" />
+                <figcaption className="h-demo-tag">Demo image · portrait of {home.owner} to come</figcaption>
+              </>
             )}
           </figure>
           <div>
@@ -149,22 +178,6 @@ export default async function Home() {
             </dl>
             <p className="h-sign">{home.owner}</p>
           </div>
-        </div>
-      </section>
-
-      {/* ── Films ── */}
-      <section className="h-section h-films" id="films">
-        <div className="h-wrap">
-          <div className="h-head-row">
-            <div>
-              <p className="h-eyebrow">From the studio floor</p>
-              <h2 className="h-h2">Watch the <em>work.</em></h2>
-            </div>
-            <InstaBtn className="btn btn-line-light" />
-          </div>
-        </div>
-        <div className="h-reel" tabIndex={0} aria-label="Videos from the Hair Edit studio">
-          {home.videos.map((v) => <VideoCard key={v.id} id={v.id} title={v.title} />)}
         </div>
       </section>
 
@@ -217,25 +230,29 @@ export default async function Home() {
 
       {/* ── Testimonials ── */}
       <section className="h-section h-words" id="words">
-        <div className="h-wrap h-words-inner">
-          <Icon name="quote" size={40} className="h-quote-mark" />
-          <p className="h-eyebrow">Kind words</p>
-          {home.testimonials.length ? (
-            <blockquote className="h-quote">
-              <p>{home.testimonials[0].quote}</p>
-              <footer>{home.testimonials[0].name}</footer>
-            </blockquote>
-          ) : (
-            <blockquote className="h-quote">
-              <p><T v={TODO("Client testimonial — real reviews only, shared with the client’s permission")} /></p>
-              <footer><T v={TODO("Client name")} /></footer>
-            </blockquote>
-          )}
-          {home.googleReviewsUrl ? (
-            <a className="h-link" href={home.googleReviewsUrl} target="_blank" rel="noopener">Read our Google reviews <Icon name="arrow" size={18} /></a>
-          ) : (
-            <p className="h-link">Google reviews <T v={TODO("link")} /></p>
-          )}
+        <div className="h-wrap">
+          <div className="h-head-row">
+            <div>
+              <p className="h-eyebrow">Kind words</p>
+              <h2 className="h-h2">From our <em>clients.</em></h2>
+            </div>
+            {home.googleReviewsUrl ? (
+              <a className="h-link" href={home.googleReviewsUrl} target="_blank" rel="noopener">Read our Google reviews <Icon name="arrow" size={18} /></a>
+            ) : (
+              <p className="h-link">Google reviews <T v={TODO("link")} /></p>
+            )}
+          </div>
+          <ul className="h-quotes">
+            {(home.testimonials.length ? home.testimonials : [null, null, null]).map((t, i) => (
+              <li key={i} className="h-qcard">
+                <Icon name="quote" size={32} className="h-quote-mark" />
+                <blockquote>
+                  <p>{t ? t.quote : <T v={TODO("Client testimonial — real reviews only, shared with permission")} />}</p>
+                  <footer>{t ? t.name : <T v={TODO("Client name")} />}</footer>
+                </blockquote>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
