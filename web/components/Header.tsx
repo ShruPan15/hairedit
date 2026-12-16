@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
 import { Icon } from "./Icons";
 
-export function Header({ bagCount = 0 }: { bagCount?: number }) {
+export function Header({ bagCount = 0, instagram = null }: { bagCount?: number; instagram?: string | null }) {
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -29,7 +29,7 @@ export function Header({ bagCount = 0 }: { bagCount?: number }) {
         </button>
 
         <Link href="/" className="brand" aria-label="Hair Edit — home">
-          <Image src="/brand/logo-light.png" alt="Hair Edit" width={1176} height={468} priority className="brand-img" />
+          <Image src="/brand/logo-olive.png" alt="Hair Edit" width={1176} height={468} priority className="brand-img" />
         </Link>
 
         <nav className="main-nav only-desktop" aria-label="Main">
@@ -39,6 +39,11 @@ export function Header({ bagCount = 0 }: { bagCount?: number }) {
         </nav>
 
         <div className="header-actions">
+          {instagram && (
+            <a href={instagram} className="icon-btn only-desktop" aria-label="Hair Edit on Instagram" target="_blank" rel="noopener">
+              <Icon name="instagram" />
+            </a>
+          )}
           <Link href="/bag" className="icon-btn" aria-label={`Bag, ${bagCount} item${bagCount === 1 ? "" : "s"}`}>
             <Icon name="bag" />
             {bagCount > 0 && <span className="header-badge" aria-hidden="true">{bagCount}</span>}
@@ -46,7 +51,7 @@ export function Header({ bagCount = 0 }: { bagCount?: number }) {
           <Link href="/account" className="icon-btn only-desktop" aria-label="Account">
             <Icon name="account" />
           </Link>
-          <Link href="/book" className="btn btn-gold btn-sm only-desktop">Book now</Link>
+          <Link href="/book" className="btn btn-dark btn-sm only-desktop">Book now</Link>
         </div>
       </div>
 
@@ -62,6 +67,7 @@ export function Header({ bagCount = 0 }: { bagCount?: number }) {
             {site.nav.map((n) => (
               <li key={n.href}><Link href={n.href} onClick={() => setOpen(false)}>{n.label}</Link></li>
             ))}
+            <li><Link href="/contact" onClick={() => setOpen(false)}>Contact</Link></li>
             <li><Link href="/account" onClick={() => setOpen(false)}>Account</Link></li>
           </ul>
         </nav>

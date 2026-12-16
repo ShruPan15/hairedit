@@ -1,17 +1,17 @@
 /* ───────────── Hair Edit design tokens ───────────── */
 :root {
   /* Brand */
-  --green: #14281f;      /* header, footer, primary surfaces */
-  --green-2: #1d3a2d;    /* hover on green */
+  --green: #2b3423;      /* deep studio olive: footer, dark surfaces (12.4:1 on ivory) */
+  --green-2: #3e4a33;    /* chair olive: hover on green */
   --olive: #6b7440;      /* secondary surfaces / large text only (4.44:1 on ivory) */
   --olive-deep: #545b30; /* olive for small text (6.4:1) */
-  --ivory: #f6f1e4;      /* page background */
+  --ivory: #f5f0e6;      /* page background */
   --paper: #fbf8f0;      /* raised cards */
   --gold: #b8944f;       /* accents, fine rules; text only on green (5.5:1) */
   --gold-deep: #7a5f2c;  /* gold-toned text on ivory (5.3:1) */
   --tan: #c4a178;        /* cards, dividers */
   --tan-soft: #e9dcc4;
-  --ink: #14281f;        /* body text (13.8:1) */
+  --ink: #262e20;        /* body text (13:1) */
   --muted: #4a5249;      /* secondary text (7.2:1) */
   --on-dark-muted: #d9d2bf;
   --danger: #8a2b1f;
@@ -116,18 +116,19 @@ h1, h2, h3, p { margin: 0; }
 .link-arrow:hover { border-bottom-color: var(--green); }
 
 /* Header */
-.site-header { position: sticky; top: 0; z-index: 40; background: var(--green); color: var(--ivory); border-bottom: 1px solid rgba(184,148,79,.35); }
+.site-header { position: sticky; top: 0; z-index: 40; background: rgba(245,240,230,.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--ink); border-bottom: 1px solid rgba(176,141,74,.35); }
 .header-row { display: grid; grid-template-columns: var(--tap) 1fr var(--tap); align-items: center; height: 64px; gap: var(--s2); }
 .brand { justify-self: center; display: flex; align-items: center; min-height: var(--tap); min-width: var(--tap); }
 .brand-img { height: 34px; width: auto; }
 .icon-btn { display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); border: 0; background: none; color: inherit; cursor: pointer; border-radius: var(--pill); }
-.icon-btn:hover { background: rgba(246,241,228,.08); }
+.icon-btn:hover { background: rgba(43,52,35,.06); }
+.drawer .icon-btn:hover { background: rgba(246,241,228,.08); }
 .header-actions { display: flex; align-items: center; gap: var(--s1); justify-self: end; }
-.main-nav { display: flex; gap: var(--s3); justify-content: center; }
-.main-nav a { min-width: var(--tap); text-align: center; text-decoration: none; font-size: 0.9375rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.75rem 0; border-bottom: 1px solid transparent; }
+.main-nav { display: flex; gap: clamp(1rem, 2vw, 2rem); justify-content: center; }
+.main-nav a { min-width: var(--tap); text-align: center; text-decoration: none; font-size: 0.8125rem; letter-spacing: 0.16em; color: var(--ink); text-transform: uppercase; padding: 0.75rem 0; border-bottom: 1px solid transparent; }
 .main-nav a:hover { border-bottom-color: var(--gold); }
 
-.drawer { position: fixed; inset: 0; background: var(--green); padding: var(--s2) var(--s3) var(--s5); display: flex; flex-direction: column; gap: var(--s4); opacity: 0; transition: opacity .35s var(--ease); z-index: 60; overflow-y: auto; }
+.drawer { color: var(--ivory); position: fixed; inset: 0; background: var(--green); padding: var(--s2) var(--s3) var(--s5); display: flex; flex-direction: column; gap: var(--s4); opacity: 0; transition: opacity .35s var(--ease); z-index: 60; overflow-y: auto; }
 .drawer[hidden] { display: none; }
 .drawer.is-open { opacity: 1; }
 .drawer-top { display: flex; justify-content: space-between; align-items: center; height: 48px; }
@@ -430,3 +431,5 @@ body:has(.admin-shell), body:has(.admin-login) { padding-bottom: 0; background: 
 .confirm[open] > summary { display: none; }
 /* Standalone links get a full 44px touch area. */
 .empty-state a, a.p-name { display: inline-flex; align-items: center; min-height: 44px; }
+
+main:has(> .home) + .site-footer { margin-top: 0; }

@@ -20,7 +20,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <>
       <a href="#main" className="skip-link">Skip to content</a>
-      <Header bagCount={await bagCount()} />
+      <Header bagCount={await bagCount()} instagram={(settings.social_links ?? []).find((l) => /instagram/i.test(l.label + l.url))?.url ?? null} />
       <main id="main">{children}</main>
       <Footer settings={settings} />
       <MobileBar whatsapp={settings.whatsapp_number} />

@@ -14,7 +14,7 @@ export function Footer({ settings }: { settings: Settings }) {
       <div className="wrap footer-grid">
         <div className="footer-brand">
           <Image src="/brand/logo-light.png" alt="Hair Edit" width={1176} height={468} className="footer-logo" />
-          <p className="on-dark-muted">Salon and hair products.</p>
+          <p className="on-dark-muted">A legacy of hair artistry spanning eighty years.<br />G/9 Nilkanth Gold, Vasna–Bhayli Main Road, Vadodara 390020</p>
           <a className="btn btn-outline-light btn-sm" href={wa ?? "/contact#whatsapp"} {...(wa ? { target: "_blank", rel: "noopener" } : {})}>
             <Icon name="whatsapp" size={20} /> Contact us on WhatsApp
           </a>

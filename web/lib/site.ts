@@ -10,11 +10,12 @@ export const site = {
   brands: ["L'Oréal Professionnel", "Kérastase", "Moroccanoil"],
   nav: [
     { href: "/services", label: "Services" },
-    { href: "/locations", label: "Locations" },
     { href: "/treatments", label: "Treatments" },
-    { href: "/shop", label: "Shop" },
+    { href: "/#legacy", label: "Legacy" },
+    { href: "/#artists", label: "Artists" },
     { href: "/gallery", label: "Gallery" },
-    { href: "/contact", label: "Contact" },
+    { href: "/locations", label: "Locations" },
+    { href: "/shop", label: "Shop" },
   ],
 };
 

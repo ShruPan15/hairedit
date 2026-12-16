@@ -2,6 +2,16 @@
 import type { SVGProps } from "react";
 
 const paths: Record<string, React.ReactNode> = {
+  instagram: (
+    <>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="M17.2 6.8h.01" />
+    </>
+  ),
+  play: <path d="M8 5.5v13l10.5-6.5L8 5.5Z" />,
+  phone: <path d="M6.5 3.5h3l1.5 4.5-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2Z" />,
+  quote: <path d="M10 7.5c-3 .8-5 3.3-5 6.5v3.5h5V13H7.5c0-2 1-3.4 2.5-4M19 7.5c-3 .8-5 3.3-5 6.5v3.5h5V13h-2.5c0-2 1-3.4 2.5-4" />,
   scissors: (
     <>
       <circle cx="6" cy="6.5" r="2.5" />
