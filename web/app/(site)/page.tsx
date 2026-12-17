@@ -80,7 +80,8 @@ export default async function Home() {
       <section className="h-menu" id="our-services" aria-labelledby="menu-title">
         <div className="h-menu-bg" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/salon/product-arch.webp" alt="" loading="lazy" decoding="async" />
+          {/* Generated mood image (not the Hair Edit studio), styled on the client's reference. */}
+          <img src="/images/mood/salon-window.webp" srcSet="/images/mood/salon-window-sm.webp 900w, /images/mood/salon-window.webp 1920w" sizes="100vw" alt="" loading="lazy" decoding="async" />
         </div>
         <div className="h-wrap h-menu-inner">
           <h2 className="h-menu-title" id="menu-title"><span className="h-script">Our</span><span className="h-menu-caps">Services</span></h2>
