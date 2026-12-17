@@ -84,10 +84,14 @@ export const home = {
 
   // Demo images from the inspiration set until Hair Edit's own work is photographed. Shown uncropped.
   gallery: [
-    { src: "/images/demo/cut", w: 1333, h: 1666, alt: "Soft brunette waves (demo image)" },
-    { src: "/images/demo/colour", w: 1199, h: 1499, alt: "Caramel highlights on long hair (demo image)" },
-    { src: "/images/demo/treatment", w: 582, h: 728, alt: "Smooth, glossy straightened hair (demo image)" },
-    { src: "/images/demo/stylist", w: 480, h: 640, alt: "A stylist at work in a salon (demo image)" },
+    { src: "/images/demo/g-cut", alt: "Soft brunette waves (demo image)" },
+    { src: "/images/demo/g-colour", alt: "Caramel highlights on long hair (demo image)" },
+    { src: "/images/demo/g-brush", alt: "A round-brush blow-dry (demo image)" },
+    { src: "/images/demo/g-editorial", alt: "A long, glossy black lock (demo image)" },
+    { src: "/images/demo/g-foam", alt: "Wavy hair with lather (demo image)" },
+    { src: "/images/demo/g-treatment", alt: "A smoothing treatment being applied (demo image)" },
+    { src: "/images/demo/g-shade", alt: "Choosing a shade from a colour chart (demo image)" },
+    { src: "/images/demo/g-stylist", alt: "A stylist at work in a salon (demo image)" },
   ],
 
   // Hair Edit's own studio photos, retouched (straightened, decluttered, relit). Same room and furniture.

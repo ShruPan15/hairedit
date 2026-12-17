@@ -10,6 +10,7 @@ import { activeOffers } from "@/lib/catalog";
 import { salonChatLink } from "@/lib/whatsapp";
 import { inr } from "@/lib/money";
 import "@fontsource/pinyon-script/400.css";
+import "@fontsource/dm-serif-display/400.css";
 import "./home.css";
 
 export const metadata: Metadata = {
@@ -52,8 +53,8 @@ export default async function Home() {
         <div className="h-wrap h-hero-grid">
           <div className="h-hero-copy">
             <p className="h-eyebrow">Hair Edit · {home.location}</p>
-            <h1 className="h-display">
-              Hair, <em>beautifully</em> edited.
+            <h1 className="h-display h-title">
+              <span className="h-t-hair">Hair,</span> <span className="h-t-beau">beautifully</span> <span className="h-t-edit">Edited</span>
             </h1>
             <p className="h-lede">
               Precision cuts, considered colour and ammonia-free treatments in a calm studio on Vasna–Bhayli Road.
@@ -129,15 +130,19 @@ export default async function Home() {
               <p className="h-eyebrow">Gallery</p>
               <h2 className="h-h2">The <em>looks.</em></h2>
             </div>
-            <Link className="h-link" href="/gallery">See the gallery <Icon name="arrow" size={18} /></Link>
           </div>
-          <div className="h-masonry">
+          <ul className="h-looks">
             {home.gallery.map((g) => (
-              <figure key={g.src} className="h-gal">
-                {img(g.src, g.w, g.h, g.alt)}
-                <figcaption className="h-demo-tag">Demo image</figcaption>
-              </figure>
+              <li key={g.src} className="h-gal">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`${g.src}-sm.webp`} srcSet={`${g.src}-sm.webp 480w, ${g.src}.webp 900w`} sizes="(min-width: 900px) 25vw, 50vw"
+                  width={4} height={5} alt={g.alt} loading="lazy" decoding="async" />
+                <span className="h-demo-tag">Demo image</span>
+              </li>
             ))}
+          </ul>
+          <div className="h-actions h-center">
+            <Link className="btn btn-olive" href="/gallery">View gallery</Link>
           </div>
         </div>
       </section>

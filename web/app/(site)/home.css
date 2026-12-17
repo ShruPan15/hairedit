@@ -243,3 +243,17 @@
 .h-menu .h-wrap { width: min(100% - 40px, 1320px); }
 @media (min-width: 900px) { .h-menu .h-wrap { width: min(100% - 120px, 1320px); } }
 .h-menu .h-actions { margin-top: 1.25rem; }
+
+/* ── Hero title, one line, echoing the logo: serif "Hair" + script "Edit" ── */
+.h-title { white-space: nowrap; font-size: calc((100vw - 40px) / 10.4); line-height: 1.1; letter-spacing: 0; }
+@media (min-width: 900px) { .h-title { font-size: clamp(2.6rem, 4.3vw, 4.1rem); } }
+.h-t-hair { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; color: var(--h-olive-deep); letter-spacing: -.01em; }
+.h-t-beau { font-family: var(--serif); font-style: italic; font-weight: 500; color: var(--h-gold-deep); }
+.h-t-edit { font-family: "Pinyon Script", cursive; font-size: 1.22em; color: var(--h-olive-deep); line-height: .8; }
+
+/* ── The looks: 4 per row, 2 rows ── */
+.h-looks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 900px) { .h-looks { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
+.h-looks .h-gal { position: relative; margin: 0 !important; aspect-ratio: 4 / 5; background: var(--h-stone); overflow: hidden; }
+.h-looks img { width: 100%; height: 100%; object-fit: contain; }
+.h-gallery .h-actions { margin-top: 2.25rem; }
