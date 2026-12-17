@@ -283,3 +283,6 @@
 .h-arch-quote span { display: block; font-weight: 300; letter-spacing: .06em; font-size: clamp(1.15rem, 5.4vw, 1.5rem); }
 .h-arch-quote strong { display: block; font-weight: 600; letter-spacing: .06em; font-size: clamp(1.5rem, 7vw, 2.1rem); }
 @media (min-width: 900px) { .h-arch-quote span { font-size: 2rem; } .h-arch-quote strong { font-size: 2.9rem; } }
+
+.h-title .h-t-edit { font: inherit; line-height: inherit; display: inline; }
+.h-title .h-t-edit img { display: inline; height: 1.6em; width: auto; vertical-align: -0.47em; margin-left: .02em; }

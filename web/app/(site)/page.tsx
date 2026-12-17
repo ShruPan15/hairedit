@@ -54,7 +54,12 @@ export default async function Home() {
           <div className="h-hero-copy">
             <p className="h-eyebrow">Hair Edit · {home.location}</p>
             <h1 className="h-display h-title">
-              Hair, beautifully Edited
+              Hair, beautifully <span className="h-t-edit">
+                {/* "Edited" lettered with Higgsfield in the logo's script; the real word is kept for screen readers and search. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/brand/edited-script.webp" srcSet="/brand/edited-script-sm.webp 600w, /brand/edited-script.webp 1200w" sizes="(min-width: 900px) 240px, 110px" width={1200} height={632} alt="" aria-hidden="true" />
+                <span className="sr-only">Edited</span>
+              </span>
             </h1>
             <p className="h-lede">
               Precision cuts, considered colour and ammonia-free treatments in a calm studio on Vasna–Bhayli Road.
