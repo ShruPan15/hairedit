@@ -85,13 +85,13 @@ export const home = {
   // Demo images from the inspiration set until Hair Edit's own work is photographed. Shown uncropped.
   gallery: [
     { src: "/images/demo/g-cut", alt: "Soft brunette waves (demo image)" },
-    { src: "/images/demo/g-colour", alt: "Caramel highlights on long hair (demo image)" },
+    { src: "/images/demo/g-waves", alt: "Soft waves with caramel highlights on a mid-length cut (demo image)" },
     { src: "/images/demo/g-brush", alt: "A round-brush blow-dry (demo image)" },
-    { src: "/images/demo/g-editorial", alt: "A long, glossy black lock (demo image)" },
+    { src: "/images/demo/g-bob", alt: "An angled bob with caramel highlights (demo image)" },
     { src: "/images/demo/g-foam", alt: "Wavy hair with lather (demo image)" },
     { src: "/images/demo/g-treatment", alt: "A smoothing treatment being applied (demo image)" },
     { src: "/images/demo/g-shade", alt: "Choosing a shade from a colour chart (demo image)" },
-    { src: "/images/demo/g-stylist", alt: "A stylist at work in a salon (demo image)" },
+    { src: "/images/demo/g-mix", alt: "Colour developer being poured into a mixing bowl (demo image)" },
   ],
 
   // Hair Edit's own studio photos, retouched (straightened, decluttered, relit). Same room and furniture.

@@ -34,9 +34,9 @@ export default async function Home() {
   const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(home.mapQuery)}&output=embed`;
 
   // Until the salon's WhatsApp number is set in Admin, the button opens the Contact page.
-  const WhatsAppBtn = ({ className = "btn btn-line" }: { className?: string }) => (
+  const WhatsAppBtn = ({ className = "btn btn-line", label = "WhatsApp us" }: { className?: string; label?: string }) => (
     <a className={className} href={wa ?? "/contact"} {...(wa ? { target: "_blank", rel: "noopener" } : {})}>
-      <Icon name="whatsapp" size={20} /> WhatsApp us
+      <Icon name="whatsapp" size={20} /> {label}
     </a>
   );
   const InstaBtn = ({ className = "btn btn-line" }: { className?: string }) =>
@@ -100,8 +100,7 @@ export default async function Home() {
           </div>
           <p className="h-menu-note">Prices in INR</p>
           <div className="h-actions h-center">
-            <Link className="btn btn-gold-solid" href="/book">Book an appointment</Link>
-            <WhatsAppBtn className="btn btn-line-light" />
+            <WhatsAppBtn className="btn btn-gold-solid" label="Book an appointment" />
           </div>
         </div>
       </section>
@@ -200,7 +199,7 @@ export default async function Home() {
             <p className="h-eyebrow">Visit</p>
             <h2 className="h-h2">Hair Edit, <em>{home.location}.</em></h2>
             <address className="h-address">
-              {home.address.map((l) => <span key={l}>{l}</span>)}
+              {home.address.join(", ")}
             </address>
             <dl className="h-facts-inline h-visit-facts">
               <div><dt>Hours</dt><dd>{home.hours ?? <T v={TODO("opening hours")} />}</dd></div>
