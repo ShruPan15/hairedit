@@ -54,13 +54,13 @@ export default async function Home() {
           <div className="h-hero-copy">
             <p className="h-eyebrow">Hair Edit · {home.location}</p>
             <h1 className="h-display h-title">
-              <span className="h-t-hair">Hair,</span> <span className="h-t-beau">beautifully</span> <span className="h-t-edit">Edited</span>
+              Hair, beautifully Edited
             </h1>
             <p className="h-lede">
               Precision cuts, considered colour and ammonia-free treatments in a calm studio on Vasna–Bhayli Road.
             </p>
-            <div className="h-actions">
-              <WhatsAppBtn className="btn btn-olive" />
+            <div className="h-hero-seal">
+              <p className="h-seal"><span className="h-seal-ring" aria-hidden="true" /><span className="h-seal-top">A legacy of</span><strong>{home.legacyYears}</strong><span className="h-seal-bot">years</span></p>
             </div>
           </div>
           <figure className="h-arch">
@@ -68,7 +68,7 @@ export default async function Home() {
             <img src="/images/mood/hero-portrait.webp" srcSet="/images/mood/hero-portrait-sm.webp 600w, /images/mood/hero-portrait.webp 880w"
               sizes="(min-width: 900px) 460px, 78vw" width={880} height={1168} fetchPriority="high"
               alt="A woman with long, glossy brown hair with soft caramel tones, in warm window light" />
-            <p className="h-seal"><span className="h-seal-ring" aria-hidden="true" /><span className="h-seal-top">A legacy of</span><strong>{home.legacyYears}</strong><span className="h-seal-bot">years</span></p>
+            <p className="h-arch-quote"><span>Love is in the</span> <strong>Hair</strong></p>
           </figure>
         </div>
       </section>
