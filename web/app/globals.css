@@ -1,17 +1,17 @@
 /* ───────────── Hair Edit design tokens ───────────── */
 :root {
   /* Brand */
-  --green: #2b3423;      /* deep studio olive: footer, dark surfaces (12.4:1 on ivory) */
-  --green-2: #3e4a33;    /* chair olive: hover on green */
+  --green: #264e36;      /* Pantone 19-6050 TCX Eden: header, footer, dark surfaces (9.4:1 on ivory) */
+  --green-2: #2f5d42;    /* hover on green */
   --olive: #6b7440;      /* secondary surfaces / large text only (4.44:1 on ivory) */
   --olive-deep: #545b30; /* olive for small text (6.4:1) */
   --ivory: #f5f0e6;      /* page background */
   --paper: #fbf8f0;      /* raised cards */
-  --gold: #b8944f;       /* accents, fine rules; text only on green (5.5:1) */
+  --gold: #d4b46f;       /* accents, fine rules; text on Eden green (4.7:1) */
   --gold-deep: #7a5f2c;  /* gold-toned text on ivory (5.3:1) */
   --tan: #c4a178;        /* cards, dividers */
   --tan-soft: #e9dcc4;
-  --ink: #262e20;        /* body text (13:1) */
+  --ink: #1e2a22;        /* body text (13:1) */
   --muted: #4a5249;      /* secondary text (7.2:1) */
   --on-dark-muted: #d9d2bf;
   --danger: #8a2b1f;

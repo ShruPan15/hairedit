@@ -6,7 +6,7 @@ export const home = {
   mapQuery: "Hair Edit, G/9 Nilkanth Gold, Vasna-Bhayli Main Road, Vadodara, Gujarat 390020",
   owner: "Rishabh Valand",
   legacyYears: 80,
-  salonCount: 7, // Vadodara plus six other locations
+  salonCount: 7, // signature locations: Vadodara plus six others
   ownerYearsExperience: null as number | null,
   ownerBio: null as string | null,
   ownerPhoto: null as string | null,
@@ -55,10 +55,46 @@ export const home = {
   // Real client reviews only, added with permission.
   testimonials: [] as { quote: string; name: string }[],
 
+  // Service menu, from Hair Edit's own price list (INR).
+  menu: [
+    { title: "Woman", items: [
+      ["Hair craft", 899], ["Basic hair wash", 399], ["Premium hair wash", 499], ["Blow dry", 350],
+      ["Ironing", 799], ["2-inch touch-up", 1200], ["Hair ritual", 2700], ["Scalp care", 2199],
+      ["Hair global", 4500], ["Highlights", 5500], ["Nanoplastia", 8500], ["Bluetox", 6500],
+    ] },
+    { title: "Man", items: [
+      ["Hair craft", 350], ["Hair wash", 200], ["Beard craft", 250], ["Hair colour", 999],
+      ["Beard colour", 599], ["Hair ritual", 2199], ["Head massage", 999], ["Scalp care", 1799],
+    ] },
+    { title: "Facial", items: [
+      ["Clean-up", 1299], ["O3+ Radiant Glow", 2999], ["O3+ Brightening", 2999], ["O3+ Tanning", 2999],
+      ["O3+ Vitamin C", 2999], ["Skin polishing", 3999],
+    ] },
+    { title: "Skin", items: [
+      ["Eyebrow", 60], ["Underarms stripless", 350], ["Full arms lipo", 499], ["Half arms lipo", 250],
+      ["Full legs lipo", 699], ["Half legs lipo", 399], ["Full front lipo", 700], ["Half front lipo", 350],
+      ["Full back lipo", 700], ["Half back lipo", 350], ["Full body lipo", 4000], ["Upper lip stripless", 199],
+      ["Chin stripless", 199], ["Face stripless", 699], ["Sidelock stripless", 299],
+    ] },
+    { title: "D-Tan", items: [
+      ["Face", 599], ["Underarms", 399], ["Neck", 299], ["Half hand", 599], ["Full hand", 999],
+      ["Half leg", 599], ["Full leg", 999], ["Full body", 5999],
+    ] },
+  ] as { title: string; items: [string, number][] }[],
+
+  // Demo images from the inspiration set until Hair Edit's own work is photographed. Shown uncropped.
+  gallery: [
+    { src: "/images/demo/cut", w: 1333, h: 1666, alt: "Soft brunette waves (demo image)" },
+    { src: "/images/demo/colour", w: 1199, h: 1499, alt: "Caramel highlights on long hair (demo image)" },
+    { src: "/images/demo/treatment", w: 582, h: 728, alt: "Smooth, glossy straightened hair (demo image)" },
+    { src: "/images/demo/stylist", w: 480, h: 640, alt: "A stylist at work in a salon (demo image)" },
+  ],
+
+  // Hair Edit's own studio photos, retouched (straightened, decluttered, relit). Same room and furniture.
   studio: [
-    { src: "/images/salon/studio-mirrors", w: 1080, h: 1330, alt: "Hair Edit studio: arched mirrors, olive-green chairs and palms" },
-    { src: "/images/salon/wash-lounge", w: 1400, h: 933, alt: "Wash lounge with olive-green reclining chairs" },
-    { src: "/images/salon/reception", w: 810, h: 1080, alt: "The Hair Edit reception desk with the gold logo" },
-    { src: "/images/salon/product-arch", w: 830, h: 1110, alt: "Glass shelves of hair care products in an arched alcove" },
+    { src: "/images/salon/studio-mirrors", w: 1600, h: 1197, alt: "Hair Edit studio: arched mirrors, olive-green chairs and palms" },
+    { src: "/images/salon/reception", w: 1600, h: 2138, alt: "The Hair Edit reception desk with the gold logo" },
+    { src: "/images/salon/wash-lounge", w: 1600, h: 2138, alt: "Wash lounge with olive-green reclining chairs" },
+    { src: "/images/salon/product-arch", w: 1600, h: 2138, alt: "A lit arched alcove with glass shelves" },
   ],
 };

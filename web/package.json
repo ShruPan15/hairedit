@@ -16,6 +16,7 @@
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.1",
     "@fontsource/jost": "^5.3.1",
+    "@fontsource/pinyon-script": "^5.3.1",
     "next": "15.5.29",
     "pg": "^8.23.1",
     "react": "19.1.0",

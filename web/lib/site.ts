@@ -9,11 +9,9 @@ export const site = {
   },
   brands: ["L'Oréal Professionnel", "Kérastase", "Moroccanoil"],
   nav: [
-    { href: "/services", label: "Services" },
-    { href: "/treatments", label: "Treatments" },
-    { href: "/#legacy", label: "Legacy" },
-    { href: "/#artists", label: "Artists" },
+    { href: "/about", label: "About" },
     { href: "/gallery", label: "Gallery" },
+    { href: "/services", label: "Services" },
     { href: "/locations", label: "Locations" },
     { href: "/shop", label: "Shop" },
   ],
