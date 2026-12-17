@@ -205,29 +205,27 @@
   .h-card-img { aspect-ratio: 3 / 2; }
 }
 
-/* ── Services menu (full-bleed, after the studio window menu) ── */
-.h-menu { position: relative; isolation: isolate; color: var(--h-ivory); padding-block: clamp(4.5rem, 10vw, 8rem); overflow: hidden; }
-.h-menu-bg { position: absolute; inset: 0; z-index: -1; background: var(--h-olive-deep); }
-.h-menu-bg img { width: 100%; height: 100%; object-fit: cover; filter: blur(3px) saturate(.6); transform: scale(1.04); opacity: .55; }
-.h-menu-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,52,36,.86), rgba(25,52,36,.78) 40%, rgba(20,44,30,.9)); }
-.h-menu-title { margin: 0 0 clamp(2.5rem, 5vw, 4rem); text-align: center; display: grid; justify-items: center; line-height: 1; }
-.h-script { font: 400 clamp(3.5rem, 9vw, 6.5rem)/1 "Pinyon Script", cursive; color: #f1e4c4; margin-bottom: -.05em; position: relative; z-index: 1; }
-.h-menu-caps { font: 400 clamp(1.6rem, 3.4vw, 2.4rem)/1 var(--serif); letter-spacing: .32em; text-transform: uppercase; padding-left: .32em; color: #f1e4c4; }
-.h-menu-cols { columns: 1; column-gap: clamp(2.5rem, 5vw, 5rem); max-width: 1120px; margin-inline: auto; }
+/* ── Services menu: white lettering on a warm, softly blurred studio photo, like a salon window ── */
+.h-menu { position: relative; isolation: isolate; color: #fff; padding-block: clamp(5rem, 11vw, 9rem); overflow: hidden; }
+.h-menu-bg { position: absolute; inset: 0; z-index: -1; background: #6b5845; }
+.h-menu-bg img { width: 100%; height: 100%; object-fit: cover; filter: blur(2.5px) sepia(.25) saturate(.9); transform: scale(1.03); }
+.h-menu-bg::after { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, rgba(92,72,52,.5), rgba(70,54,40,.6) 75%); }
+.h-menu-title { margin: 0 0 clamp(3rem, 6vw, 4.5rem); text-align: center; display: grid; justify-items: center; line-height: 1; }
+.h-script { font: 400 clamp(4rem, 11vw, 7.5rem)/1 "Pinyon Script", cursive; color: #fff; text-shadow: 0 2px 6px rgba(30,20,12,.35); translate: -0.4em 0; margin-bottom: -.2em; }
+.h-menu-caps { font: 400 clamp(1.75rem, 3.6vw, 2.6rem)/1 var(--serif); letter-spacing: .14em; text-transform: uppercase; color: #fff; translate: .9em 0; }
+.h-menu-cols { columns: 1; column-gap: clamp(3rem, 6vw, 6rem); max-width: 1080px; margin-inline: auto; }
 @media (min-width: 700px) { .h-menu-cols { columns: 2; } }
 @media (min-width: 1100px) { .h-menu-cols { columns: 3; } }
-.h-menu-cat { break-inside: avoid; margin-bottom: 2.5rem; }
-.h-menu-cat h3 { font: 500 .875rem/1.2 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: #e2c88f; margin: 0 0 .9rem; padding-bottom: .7rem; border-bottom: 1px solid rgba(226,200,143,.45); }
-.h-menu-cat dl { margin: 0; display: grid; gap: .55rem; }
-.h-menu-cat dl > div { display: flex; align-items: baseline; gap: .75rem; }
-.h-menu-cat dt { font: 400 1.0625rem/1.35 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--h-ivory); }
-.h-menu-cat dl > div::after { content: none; }
-.h-menu-cat dd { margin: 0 0 0 auto; font: 400 1.0625rem/1.35 var(--sans); letter-spacing: .06em; color: var(--h-ivory); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.h-menu-cat dt { flex: 0 1 auto; }
-.h-menu-cat dl > div > dt::after { content: ""; }
-.h-menu-note { text-align: center; color: #e6dcc6; margin: 1rem 0 0; }
-.home .btn-gold-solid { background: #d4b46f; color: #1c3b29; }
-.home .btn-gold-solid:hover { background: #e2c88f; }
+.h-menu-cat { break-inside: avoid; margin-bottom: 2.75rem; }
+.h-menu-cat h3 { font: 400 1.5rem/1.1 var(--serif); font-style: italic; letter-spacing: .02em; color: #fff; margin: 0 0 1rem; }
+.h-menu-cat dl { margin: 0; display: grid; gap: .7rem; }
+.h-menu-cat dl > div { display: flex; align-items: baseline; gap: 1rem; }
+.h-menu-cat dt, .h-menu-cat dd { font: 400 1rem/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 3px rgba(30,20,12,.45); }
+.h-menu-cat dd { margin: 0 0 0 auto; font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: .1em; }
+.h-menu-note { text-align: center; color: #fff; letter-spacing: .14em; text-transform: uppercase; font-size: .875rem; margin: 1.5rem 0 0; }
+.home .btn-gold-solid { background: #fff; color: #3a2c20; }
+.home .btn-gold-solid:hover { background: #f3ece1; }
 
 /* ── Gallery (uncropped) ── */
 .h-gallery { background: var(--h-ivory); }

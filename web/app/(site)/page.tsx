@@ -76,19 +76,11 @@ export default async function Home() {
         <p className="h-offer"><span>{offer.title}</span>{offer.link && <Link href={offer.link}>See offer</Link>}</p>
       )}
 
-      {/* ── Facts ── */}
-      <section className="h-facts" aria-label="Hair Edit at a glance">
-        <ul className="h-wrap">
-          <li><strong>{home.legacyYears}</strong><span>years of hair artistry</span></li>
-          <li><strong>{home.salonCount}</strong><span>signature locations</span></li>
-        </ul>
-      </section>
-
       {/* ── Services menu ── */}
       <section className="h-menu" id="our-services" aria-labelledby="menu-title">
         <div className="h-menu-bg" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/salon/studio-mirrors.webp" alt="" loading="lazy" decoding="async" />
+          <img src="/images/salon/product-arch.webp" alt="" loading="lazy" decoding="async" />
         </div>
         <div className="h-wrap h-menu-inner">
           <h2 className="h-menu-title" id="menu-title"><span className="h-script">Our</span><span className="h-menu-caps">Services</span></h2>
@@ -104,7 +96,7 @@ export default async function Home() {
               </section>
             ))}
           </div>
-          <p className="h-menu-note">Prices in INR. Book online or message us to plan your visit.</p>
+          <p className="h-menu-note">Prices in INR</p>
           <div className="h-actions h-center">
             <Link className="btn btn-gold-solid" href="/book">Book an appointment</Link>
             <WhatsAppBtn className="btn btn-line-light" />
