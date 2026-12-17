@@ -286,3 +286,15 @@
 
 .h-title .h-t-edit { font: inherit; line-height: inherit; display: inline; }
 .h-title .h-t-edit img { display: inline; height: 1.18em; width: auto; vertical-align: -0.34em; margin-left: .04em; }
+
+/* "Love is in the Hair": soft dissolve in and out, on a slow loop */
+@media (prefers-reduced-motion: no-preference) {
+  .h-arch-quote span, .h-arch-quote strong { animation: h-dissolve 8s ease-in-out infinite both; }
+  .h-arch-quote strong { animation-delay: .6s; }
+}
+@keyframes h-dissolve {
+  0%   { opacity: 0; filter: blur(6px); letter-spacing: .14em; }
+  18%  { opacity: 1; filter: blur(0); letter-spacing: .06em; }
+  72%  { opacity: 1; filter: blur(0); letter-spacing: .06em; }
+  92%, 100% { opacity: 0; filter: blur(6px); letter-spacing: .1em; }
+}
