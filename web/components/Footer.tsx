@@ -40,7 +40,9 @@ export function Footer({ settings }: { settings: Settings }) {
           <ul className="footer-list">
             <li>{settings.contact_email ? <a href={`mailto:${settings.contact_email}`}>{settings.contact_email}</a> : <T v={orTodo(null, "Contact email")} />}</li>
             <li>{settings.whatsapp_number ? <span>WhatsApp {settings.whatsapp_number}</span> : <T v={orTodo(null, "WhatsApp number")} />}</li>
-            {socials.length ? socials.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>) : <li><T v={orTodo(null, "Social links")} /></li>}
+            {socials.length
+              ? socials.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)
+              : <li><a href={site.instagram.url} target="_blank" rel="noopener">Instagram</a></li>}
           </ul>
         </div>
       </div>

@@ -451,3 +451,21 @@ body { padding-bottom: 0; }
 .drawer-quick { list-style: none; margin: var(--s3) 0; padding: 0; display: flex; gap: var(--s2); flex-wrap: wrap; }
 .drawer-quick a { display: inline-flex; align-items: center; gap: .5em; min-height: var(--tap); padding: 0 1.1em; border: 1px solid rgba(212,180,111,.6); border-radius: var(--pill); color: var(--ivory); text-decoration: none; font-size: .9375rem; }
 .drawer-quick a:hover { background: rgba(246,241,228,.08); }
+
+/* Footer on phones and tablets: Visit, Help and Contact side by side in one row */
+@media (max-width: 1023px) {
+  .site-footer { padding-top: var(--s5); }
+  .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4) 14px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-h { font-size: .6875rem; letter-spacing: .14em; margin-bottom: 4px; }
+  .footer-list li { font-size: .8125rem; line-height: 1.3; overflow-wrap: anywhere; }
+  .footer-list li a { min-height: 40px; }
+  .footer-list .todo { font-size: .75rem; }
+  .footer-base { margin-top: var(--s4); font-size: .8125rem; }
+}
+@media (max-width: 1023px) {
+  .footer-brand { gap: var(--s1); }
+  .footer-logo { height: 40px; }
+  .footer-brand p { font-size: .875rem; line-height: 1.5; }
+  .footer-base { gap: 4px 16px; padding-top: var(--s2); }
+}
