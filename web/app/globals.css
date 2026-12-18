@@ -433,3 +433,15 @@ body:has(.admin-shell), body:has(.admin-login) { padding-bottom: 0; background: 
 .empty-state a, a.p-name { display: inline-flex; align-items: center; min-height: 44px; }
 
 main:has(> .home) + .site-footer { margin-top: 0; }
+
+/* Header: larger logo, on the left (phone: logo left, bag and menu right) */
+.site-header .header-row { grid-template-columns: 1fr auto auto; height: 76px; }
+.site-header .brand { justify-self: start; order: 0; }
+.site-header .header-actions { order: 1; }
+.site-header .header-row > .icon-btn.only-mobile { order: 2; }
+.site-header .brand-img { height: 48px; }
+@media (min-width: 1024px) {
+  .site-header .wrap { max-width: none; padding: 0 clamp(24px, 3vw, 56px); }
+  .site-header .header-row { grid-template-columns: auto 1fr auto; height: 104px; }
+  .site-header .brand-img { height: 72px; }
+}

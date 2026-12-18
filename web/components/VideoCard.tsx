@@ -2,8 +2,9 @@
 import { useState } from "react";
 import { Icon } from "./Icons";
 
-// Shows a still until tapped. On phones the tap opens the Short in the YouTube app or site, which starts
-// faster and more reliably than an embedded player. On larger screens it plays in place.
+// Shows a still until tapped, then plays the Short in place on every device, without leaving the page.
+// Phones and tablets start it muted: browsers there only autoplay muted video, and an unmuted start would
+// need a second tap. The player's own button turns the sound on.
 // Without JavaScript the card is a plain link to the Short on YouTube.
 let warmed = false;
 function warmUp() {
@@ -19,34 +20,30 @@ function warmUp() {
 }
 
 export function VideoCard({ id, title }: { id: string; title: string }) {
-  const [playing, setPlaying] = useState(false);
-  const url = `https://www.youtube.com/shorts/${id}`;
+  const [playing, setPlaying] = useState<null | { muted: boolean }>(null);
   if (playing) {
     return (
       <div className="vid vid-on">
         <iframe
-          src={`https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`}
+          src={`https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1${playing.muted ? "&mute=1" : ""}`}
           title={title}
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
         />
-        <a className="vid-open" href={url} target="_blank" rel="noopener">Open on YouTube</a>
       </div>
     );
   }
   return (
     <a
       className="vid"
-      href={url}
-      target="_blank"
-      rel="noopener"
+      href={`https://www.youtube.com/shorts/${id}`}
       data-yt={id}
       onPointerEnter={warmUp}
+      onPointerDown={warmUp}
       onFocus={warmUp}
       onClick={(e) => {
-        if (window.matchMedia("(hover: none), (max-width: 899px)").matches) return; // phones: open YouTube
         e.preventDefault();
-        setPlaying(true);
+        setPlaying({ muted: window.matchMedia("(hover: none)").matches });
       }}
       aria-label={`Play video: ${title}`}
     >

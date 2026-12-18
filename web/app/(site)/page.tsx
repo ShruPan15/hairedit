@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { home } from "@/lib/home-content";
-import { TODO } from "@/lib/site";
+import { TODO, site } from "@/lib/site";
 import { T } from "@/components/Todo";
 import { Icon } from "@/components/Icons";
 import { VideoCard } from "@/components/VideoCard";
@@ -39,15 +39,22 @@ export default async function Home() {
       <Icon name="whatsapp" size={20} /> {label}
     </a>
   );
-  const InstaBtn = ({ className = "btn btn-line" }: { className?: string }) =>
-    insta ? (
-      <a className={className} href={insta.url} target="_blank" rel="noopener"><Icon name="instagram" size={20} /> Follow on Instagram</a>
-    ) : (
-      <span className={`${className} is-todo`}><Icon name="instagram" size={20} /> Instagram <T v={TODO("handle")} /></span>
-    );
+  const InstaBtn = ({ className = "btn btn-line" }: { className?: string }) => (
+    <a className={className} href={insta?.url ?? site.instagram.url} target="_blank" rel="noopener">
+      <Icon name="instagram" size={20} /> {site.instagram.handle}
+    </a>
+  );
 
   return (
     <div className="home">
+      {/* ── Salon banner ── */}
+      <div className="h-banner">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/salon/studio-mirrors.webp" srcSet="/images/salon/studio-mirrors-sm.webp 800w, /images/salon/studio-mirrors.webp 1600w"
+          sizes="100vw" width={1600} height={1197} fetchPriority="high"
+          alt="The Hair Edit studio in Vadodara: arched mirrors and green styling chairs" />
+      </div>
+
       {/* ── Hero ── */}
       <section className="h-hero">
         <div className="h-wrap h-hero-grid">
@@ -61,10 +68,14 @@ export default async function Home() {
                 <span className="sr-only">Edited</span>
               </span>
             </h1>
-            <p className="h-lede">
-              Precision cuts, considered colour and ammonia-free treatments in a calm studio on Vasna–Bhayli Road.
-            </p>
-            <div className="h-hero-seal">
+            <div className="h-lede">
+              <p>At Hair Edit, your hair’s health, strength, and beauty are our top priorities.</p>
+              <p>Our expert team is dedicated to keeping your hair looking its absolute best with a range of specialty treatments. We proudly use ammonia-free color line designed to preserve your hair’s natural, “virgin-like” condition, so you leave feeling as good as you look.</p>
+              <p>While our decor sets a sophisticated tone, you’ll find zero pretension here. We’ve created a welcoming space where every guest is treated to thoughtful touches, like an aromatic scalp massage before every shampoo and complimentary tea, coffee or a glass of wine to help you unwind.</p>
+              <p className="h-lede-close">Discover the difference of a salon experience that’s as genuine as it is glamorous.</p>
+            </div>
+            <div className="h-hero-cta">
+              <WhatsAppBtn className="btn btn-olive" label="Book Now" />
               <p className="h-seal"><span className="h-seal-ring" aria-hidden="true" /><span className="h-seal-top">A legacy of</span><strong>{home.legacyYears}</strong><span className="h-seal-bot">years</span></p>
             </div>
           </div>
@@ -85,22 +96,36 @@ export default async function Home() {
       {/* ── Services menu ── */}
       <section className="h-menu" id="our-services" aria-labelledby="menu-title">
         <div className="h-menu-bg" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           {/* Generated mood image (not the Hair Edit studio), styled on the client's reference. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/mood/salon-window.webp" srcSet="/images/mood/salon-window-sm.webp 900w, /images/mood/salon-window.webp 1920w" sizes="100vw" alt="" loading="lazy" decoding="async" />
         </div>
         <div className="h-wrap h-menu-inner">
           <h2 className="h-menu-title" id="menu-title"><span className="h-script">Our</span><span className="h-menu-caps">Services</span></h2>
+          <ul className="h-thumbs">
+            {home.serviceThumbs.map((t) => (
+              <li key={t.src}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`${t.src}-sm.webp`} srcSet={`${t.src}-sm.webp 320w, ${t.src}.webp 640w`} sizes="(min-width: 900px) 240px, 40vw"
+                  width={4} height={5} alt={`${t.alt} (demo image)`} loading="lazy" decoding="async" />
+              </li>
+            ))}
+          </ul>
+          <p className="h-thumbs-note">Demo images</p>
           <div className="h-menu-cols">
-            {home.menu.map((cat) => (
-              <section key={cat.title} className="h-menu-cat" aria-label={cat.title}>
-                <h3>{cat.title}</h3>
-                <dl>
-                  {cat.items.map(([name, price]) => (
-                    <div key={name}><dt>{name}</dt><dd>{inr(price * 100)}</dd></div>
-                  ))}
-                </dl>
-              </section>
+            {home.menuColumns.map((col) => (
+              <div key={col.join()} className="h-menu-col">
+                {col.map((title) => home.menu.find((c) => c.title === title)!).map((cat) => (
+                  <section key={cat.title} className="h-menu-cat" aria-label={cat.title}>
+                    <h3>{cat.title}</h3>
+                    <dl>
+                      {cat.items.map(([name, price]) => (
+                        <div key={name}><dt>{name}</dt><dd>{inr(price * 100)}</dd></div>
+                      ))}
+                    </dl>
+                  </section>
+                ))}
+              </div>
             ))}
           </div>
           <p className="h-menu-note">Prices in INR</p>

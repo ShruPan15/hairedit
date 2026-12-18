@@ -55,14 +55,25 @@ export const home = {
   // Real client reviews only, added with permission.
   testimonials: [] as { quote: string; name: string }[],
 
+  // Thumbnails in the services section (client-supplied reference images, demo only).
+  serviceThumbs: [
+    { src: "/images/demo/svc-waves", alt: "Soft waves with caramel highlights" },
+    { src: "/images/demo/svc-shades", alt: "Honey, caramel and chocolate shades" },
+    { src: "/images/demo/svc-brush-treatment", alt: "A treatment brushed through the lengths" },
+    { src: "/images/demo/svc-mix", alt: "Colour being mixed in a bowl" },
+    { src: "/images/demo/svc-foam", alt: "Hair in a rich lather" },
+  ],
+  // Price menu columns: Women with Facial below; Skin; Men with D-Tan below.
+  menuColumns: [["Women", "Facial"], ["Skin"], ["Men", "D-Tan"]],
+
   // Service menu, from Hair Edit's own price list (INR).
   menu: [
-    { title: "Woman", items: [
+    { title: "Women", items: [
       ["Hair craft", 899], ["Basic hair wash", 399], ["Premium hair wash", 499], ["Blow dry", 350],
       ["Ironing", 799], ["2-inch touch-up", 1200], ["Hair ritual", 2700], ["Scalp care", 2199],
       ["Hair global", 4500], ["Highlights", 5500], ["Nanoplastia", 8500], ["Bluetox", 6500],
     ] },
-    { title: "Man", items: [
+    { title: "Men", items: [
       ["Hair craft", 350], ["Hair wash", 200], ["Beard craft", 250], ["Hair colour", 999],
       ["Beard colour", 599], ["Hair ritual", 2199], ["Head massage", 999], ["Scalp care", 1799],
     ] },

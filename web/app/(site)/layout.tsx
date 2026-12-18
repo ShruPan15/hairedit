@@ -1,3 +1,4 @@
+import { site } from "@/lib/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileBar } from "@/components/MobileBar";
@@ -20,7 +21,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <>
       <a href="#main" className="skip-link">Skip to content</a>
-      <Header bagCount={await bagCount()} instagram={(settings.social_links ?? []).find((l) => /instagram/i.test(l.label + l.url))?.url ?? null} />
+      <Header bagCount={await bagCount()} instagram={(settings.social_links ?? []).find((l) => /instagram/i.test(l.label + l.url))?.url ?? site.instagram.url} />
       <main id="main">{children}</main>
       <Footer settings={settings} />
       <MobileBar whatsapp={settings.whatsapp_number} />

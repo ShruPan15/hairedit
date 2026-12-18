@@ -2,6 +2,8 @@
 // the database and is edited in Admin.
 export const site = {
   name: "Hair Edit",
+  // Fallback until a link is saved in Admin.
+  instagram: { handle: "@hairedit._", url: "https://www.instagram.com/hairedit._/" },
   // Generated mood images (allowed: hero/mood only, never gallery, results or products).
   images: {
     hero: "https://d8j0ntlcm91z4.cloudfront.net/user_3Mop7duySPan9W4cFNQPJmn2JGQ/hf_20261214_104048_07955ff5-e0f1-4c6c-bf28-33e54a04e73d.png",
