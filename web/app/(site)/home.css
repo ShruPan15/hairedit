@@ -394,3 +394,5 @@
 .h-banner img { filter: blur(4px) saturate(1.05) brightness(1.02); transform: scale(1.05); }
 .h-banner::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.06)); }
+.h-banner-quote span { font-size: clamp(1.9rem, 5.6vw, 4.5rem); }
+.h-thumbs li { border: 0; }
