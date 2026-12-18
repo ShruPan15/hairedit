@@ -390,3 +390,7 @@
 .h-arch .h-seal-right { top: auto; bottom: -20px; right: -40px; }
 @media (min-width: 900px) { .h-arch .h-seal-right { bottom: -28px; right: -60px; } }
 @media (max-width: 899px) { .h-arch { margin-bottom: 32px !important; } }
+/* Frosted-glass softness on the salon banner */
+.h-banner img { filter: blur(4px) saturate(1.05) brightness(1.02); transform: scale(1.05); }
+.h-banner::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.06)); }
