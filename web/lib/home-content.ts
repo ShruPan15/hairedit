@@ -55,7 +55,11 @@ export const home = {
   artists: [null, null, null, null] as ({ name: string; role: string; photo: string | null } | null)[],
 
   // Real client reviews only, added with permission.
-  testimonials: [] as { quote: string; name: string }[],
+  testimonials: [
+    { quote: "Excellent service and a great overall experience! The hairstylist is highly knowledgeable, professional, and attentive. Definitely recommend this salon!", name: "Kaif M.", stars: 5 },
+    { quote: "I had a really good haircut experience at Hair Edit. Bhargavi is really kind and efficient, the results were great too. Definitely recommend her specifically.", name: "Disha G.", stars: 5 },
+    { quote: "Excellent blow dry from Rishab. Excellent manners and very experienced. Slick designed saloon. Very impressive.", name: "Neena K.", stars: 5 },
+  ] as { quote: string; name: string; stars: number }[],
 
   // Thumbnails in the services section (client-supplied reference images, demo only).
   serviceThumbs: [

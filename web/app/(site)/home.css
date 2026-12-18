@@ -365,3 +365,5 @@
 .h-visit .h-map { aspect-ratio: 16 / 9; max-height: 260px; }
 .h-menu-title .h-script { margin-right: .22em; }
 @media (max-width: 899px) { .h-visit .h-map { max-height: 200px; } }
+.h-qcard .h-stars { font: 400 1rem/1 var(--sans); margin: 0 0 .5rem; color: #8a6a1f; letter-spacing: .12em; font-size: 1rem; }
+.h-qsrc { color: var(--h-muted); font-weight: 400; }

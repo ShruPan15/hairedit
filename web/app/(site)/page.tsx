@@ -209,9 +209,10 @@ export default async function Home() {
             {(home.testimonials.length ? home.testimonials : [null, null, null]).map((t, i) => (
               <li key={i} className="h-qcard">
                 <Icon name="quote" size={32} className="h-quote-mark" />
+                {t && <p className="h-stars" aria-label={`${t.stars} out of 5 stars`}>{"★".repeat(t.stars)}</p>}
                 <blockquote>
                   <p>{t ? t.quote : <T v={TODO("Client testimonial — real reviews only, shared with permission")} />}</p>
-                  <footer>{t ? t.name : <T v={TODO("Client name")} />}</footer>
+                  <footer>{t ? <>{t.name} <span className="h-qsrc">· Google review</span></> : <T v={TODO("Client name")} />}</footer>
                 </blockquote>
               </li>
             ))}
