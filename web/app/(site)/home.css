@@ -330,3 +330,38 @@
 @media (min-width: 1000px) { .h-menu-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .h-thumbs { margin-bottom: .75rem; }
 .h-thumbs-note { text-align: center; margin: 0 0 clamp(2rem, 4vw, 3rem); font: 500 .75rem/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #fff; }
+
+/* ── Round 10 ── */
+/* Legacy seal on the right edge of the portrait, clear of the words at the bottom */
+.h-arch .h-seal-right { left: auto; right: -40px; bottom: auto; top: 36%; width: 108px; height: 108px; }
+.h-arch .h-seal-right .h-seal-top, .h-arch .h-seal-right .h-seal-bot { font-size: .5rem; letter-spacing: .14em; }
+.h-arch .h-seal-right strong { font-size: 2.3rem; }
+@media (min-width: 900px) {
+  .h-arch .h-seal-right { right: -72px; width: 150px; height: 150px; }
+  .h-arch .h-seal-right .h-seal-top, .h-arch .h-seal-right .h-seal-bot { font-size: .625rem; letter-spacing: .16em; }
+  .h-arch .h-seal-right strong { font-size: 3.4rem; }
+}
+
+/* "Our Services" on one line, closer to the thumbnails */
+.h-menu-title { display: flex; justify-content: center; align-items: baseline; gap: .3em; margin-bottom: clamp(1rem, 2vw, 1.5rem); }
+.h-menu-title .h-script, .h-menu-title .h-menu-caps { translate: none; margin: 0; }
+.h-menu-title .h-script { font-size: clamp(2.6rem, 6vw, 4.5rem); }
+.h-menu { padding-top: clamp(2.5rem, 5vw, 4rem); }
+
+/* Instagram heading with its button beside it */
+.h-insta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; margin-bottom: 1.5rem; }
+.h-insta-row .h-h2 { margin: 0; }
+
+/* Visit: compact */
+.h-visit.h-section { padding-block: clamp(2.5rem, 5vw, 4rem); }
+.h-visit-grid { display: grid; gap: 1.75rem; align-items: center; }
+@media (min-width: 900px) { .h-visit-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; } }
+.h-visit-list { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .55rem; }
+.h-visit-list li { display: flex; gap: .65rem; align-items: flex-start; font: 400 1rem/1.45 var(--sans); color: var(--h-ink); }
+.h-visit-list svg { flex: none; margin-top: .1rem; color: var(--h-olive-deep); }
+.h-visit-list a { color: inherit; }
+.h-visit .h-actions { margin-top: 1.25rem; }
+.h-more-salons { margin: 1rem 0 0; font: 400 .9375rem/1.45 var(--sans); color: var(--h-muted); }
+.h-visit .h-map { aspect-ratio: 16 / 9; max-height: 260px; }
+.h-menu-title .h-script { margin-right: .22em; }
+@media (max-width: 899px) { .h-visit .h-map { max-height: 200px; } }

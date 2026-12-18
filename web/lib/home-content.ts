@@ -15,7 +15,9 @@ export const home = {
   otherLocations: null as string[] | null,
   hours: null as string | null,
   phone: null as string | null,
-  googleReviewsUrl: null as string | null,
+  // Hair Edit on Google Maps (directions and reviews).
+  mapsUrl: "https://maps.app.goo.gl/NZA5se4B74iLKEAA8",
+  googleReviewsUrl: "https://maps.app.goo.gl/NZA5se4B74iLKEAA8" as string | null,
 
   services: [
     {

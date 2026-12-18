@@ -445,3 +445,9 @@ main:has(> .home) + .site-footer { margin-top: 0; }
   .site-header .header-row { grid-template-columns: auto 1fr auto; height: 104px; }
   .site-header .brand-img { height: 72px; }
 }
+
+/* No bottom bar on phones: its actions live in the menu */
+body { padding-bottom: 0; }
+.drawer-quick { list-style: none; margin: var(--s3) 0; padding: 0; display: flex; gap: var(--s2); flex-wrap: wrap; }
+.drawer-quick a { display: inline-flex; align-items: center; gap: .5em; min-height: var(--tap); padding: 0 1.1em; border: 1px solid rgba(212,180,111,.6); border-radius: var(--pill); color: var(--ivory); text-decoration: none; font-size: .9375rem; }
+.drawer-quick a:hover { background: rgba(246,241,228,.08); }

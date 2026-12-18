@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
 import { Icon } from "./Icons";
 
-export function Header({ bagCount = 0, instagram = null }: { bagCount?: number; instagram?: string | null }) {
+export function Header({ bagCount = 0, instagram = null, whatsapp = null }: { bagCount?: number; instagram?: string | null; whatsapp?: string | null }) {
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -71,6 +71,17 @@ export function Header({ bagCount = 0, instagram = null }: { bagCount?: number; 
             <li><Link href="/account" onClick={() => setOpen(false)}>Account</Link></li>
           </ul>
         </nav>
+        <ul className="drawer-quick">
+          <li>
+            {/* Until the salon's WhatsApp number is saved in Admin, this opens the Contact page. */}
+            <a href={whatsapp ?? "/contact"} {...(whatsapp ? { target: "_blank", rel: "noopener" } : {})} onClick={() => setOpen(false)}>
+              <Icon name="whatsapp" size={20} /> WhatsApp us
+            </a>
+          </li>
+          {instagram && (
+            <li><a href={instagram} target="_blank" rel="noopener"><Icon name="instagram" size={20} /> Instagram</a></li>
+          )}
+        </ul>
         <Link href="/book" className="btn btn-gold btn-block" onClick={() => setOpen(false)}>Book now</Link>
       </div>
     </header>

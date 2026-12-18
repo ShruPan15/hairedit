@@ -30,7 +30,7 @@ export default async function Home() {
   const wa = salonChatLink(settings.whatsapp_number, "Hello Hair Edit, I'd like to book an appointment.");
   const insta = (settings.social_links ?? []).find((l) => /instagram/i.test(l.label) || /instagram\.com/.test(l.url));
   const offer = offers[0];
-  const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(home.mapQuery)}`;
+  const directions = home.mapsUrl;
   const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(home.mapQuery)}&output=embed`;
 
   // Until the salon's WhatsApp number is set in Admin, the button opens the Contact page.
@@ -76,7 +76,6 @@ export default async function Home() {
             </div>
             <div className="h-hero-cta">
               <WhatsAppBtn className="btn btn-olive" label="Book Now" />
-              <p className="h-seal"><span className="h-seal-ring" aria-hidden="true" /><span className="h-seal-top">A legacy of</span><strong>{home.legacyYears}</strong><span className="h-seal-bot">years</span></p>
             </div>
           </div>
           <figure className="h-arch">
@@ -84,6 +83,7 @@ export default async function Home() {
             <img src="/images/mood/hero-portrait.webp" srcSet="/images/mood/hero-portrait-sm.webp 600w, /images/mood/hero-portrait.webp 880w"
               sizes="(min-width: 900px) 460px, 78vw" width={880} height={1168} fetchPriority="high"
               alt="A woman with long, glossy brown hair with soft caramel tones, in warm window light" />
+            <p className="h-seal h-seal-right"><span className="h-seal-ring" aria-hidden="true" /><span className="h-seal-top">A legacy of</span><strong>{home.legacyYears}</strong><span className="h-seal-bot">years</span></p>
             <p className="h-arch-quote"><span>Love is in the</span> <strong>Hair</strong></p>
           </figure>
         </div>
@@ -138,11 +138,8 @@ export default async function Home() {
       {/* ── Films ── */}
       <section className="h-section h-films" id="films">
         <div className="h-wrap">
-          <div className="h-head-row">
-            <div>
-              <p className="h-eyebrow">From the studio floor</p>
-              <h2 className="h-h2">Watch the <em>work.</em></h2>
-            </div>
+          <div className="h-insta-row">
+            <h2 className="h-h2">Follow us on <em>Instagram</em></h2>
             <InstaBtn className="btn btn-line-light" />
           </div>
         </div>
@@ -224,24 +221,19 @@ export default async function Home() {
 
       {/* ── Visit ── */}
       <section className="h-section h-visit" id="visit">
-        <div className="h-wrap h-split">
+        <div className="h-wrap h-visit-grid">
           <div>
             <p className="h-eyebrow">Visit</p>
             <h2 className="h-h2">Hair Edit, <em>{home.location}.</em></h2>
-            <address className="h-address">
-              {home.address.join(", ")}
-            </address>
-            <dl className="h-facts-inline h-visit-facts">
-              <div><dt>Hours</dt><dd>{home.hours ?? <T v={TODO("opening hours")} />}</dd></div>
-              <div><dt>Phone</dt><dd>{home.phone ? <a href={`tel:${home.phone.replace(/\s/g, "")}`}>{home.phone}</a> : <T v={TODO("phone")} />}</dd></div>
-            </dl>
+            <ul className="h-visit-list">
+              <li><Icon name="location" size={20} /><span><span className="sr-only">Address: </span>{home.address.join(", ")}</span></li>
+              <li><Icon name="clock" size={20} /><span><span className="sr-only">Hours: </span>{home.hours ?? <T v={TODO("opening hours")} />}</span></li>
+              <li><Icon name="phone" size={20} /><span><span className="sr-only">Phone: </span>{home.phone ? <a href={`tel:${home.phone.replace(/\s/g, "")}`}>{home.phone}</a> : <T v={TODO("phone")} />}</span></li>
+            </ul>
             <div className="h-actions">
-              <Link className="btn btn-olive" href="/book">Book an appointment</Link>
-              <a className="btn btn-line" href={directions} target="_blank" rel="noopener"><Icon name="location" size={20} /> Directions</a>
+              <a className="btn btn-olive" href={directions} target="_blank" rel="noopener"><Icon name="location" size={20} /> Directions</a>
             </div>
-            <p className="h-body h-more-salons">
-              Six more signature locations: {home.otherLocations?.join(", ") ?? <T v={TODO("locations to come")} />}
-            </p>
+            <p className="h-more-salons">Six more signature locations: {home.otherLocations?.join(", ") ?? <T v={TODO("locations to come")} />}</p>
           </div>
           <div className="h-map">
             <iframe src={mapEmbed} title="Map: Hair Edit, Vasna–Bhayli Main Road, Vadodara" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
