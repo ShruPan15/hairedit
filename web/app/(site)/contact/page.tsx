@@ -40,7 +40,6 @@ export default async function ContactPage() {
           {wa ? (
             <a className="btn btn-gold btn-block" href={wa} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> Contact us on WhatsApp</a>
           ) : <p><T v={TODO("WhatsApp business number")} /></p>}
-          <p className="on-dark-muted">Email: {s.contact_email ? <a href={`mailto:${s.contact_email}`}>{s.contact_email}</a> : <T v={TODO("Contact email")} />}</p>
         </aside>
       </div>
     </div>
