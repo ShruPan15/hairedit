@@ -64,9 +64,9 @@ export const home = {
   // Thumbnails in the services section (client-supplied reference images, demo only).
   serviceThumbs: [
     { src: "/images/demo/svc-waves", alt: "Soft waves with caramel highlights" },
-    { src: "/images/demo/svc-shades", alt: "Honey, caramel and chocolate shades" },
+    { src: "/images/demo/svc-highlights", alt: "Long layered waves with caramel highlights" },
     { src: "/images/demo/svc-brush-treatment", alt: "A treatment brushed through the lengths" },
-    { src: "/images/demo/svc-mix", alt: "Colour being mixed in a bowl" },
+    { src: "/images/demo/svc-bob", alt: "An angled bob with caramel highlights" },
     { src: "/images/demo/svc-foam", alt: "Hair in a rich lather" },
   ],
   // Price menu columns: Women with Facial below; Skin; Men with D-Tan below.
