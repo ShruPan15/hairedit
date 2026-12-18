@@ -3,6 +3,9 @@
 export const site = {
   name: "Hair Edit",
   // Fallback until a link is saved in Admin.
+  // From Hair Edit's Google Maps listing.
+  phone: "+91 98987 81921",
+  hours: "Open daily, 10 am – 10 pm",
   instagram: { handle: "@hairedit._", url: "https://www.instagram.com/hairedit._/" },
   // Generated mood images (allowed: hero/mood only, never gallery, results or products).
   images: {

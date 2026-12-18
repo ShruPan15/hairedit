@@ -38,6 +38,8 @@ export function Footer({ settings }: { settings: Settings }) {
         <div>
           <h2 className="footer-h">Contact</h2>
           <ul className="footer-list">
+            <li><a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></li>
+            <li>{site.hours}</li>
             <li>{settings.contact_email ? <a href={`mailto:${settings.contact_email}`}>{settings.contact_email}</a> : <T v={orTodo(null, "Contact email")} />}</li>
             <li>{settings.whatsapp_number ? <span>WhatsApp {settings.whatsapp_number}</span> : <T v={orTodo(null, "WhatsApp number")} />}</li>
             {socials.length

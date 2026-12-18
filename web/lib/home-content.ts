@@ -1,3 +1,4 @@
+import { site } from "@/lib/site";
 // Home page copy. Only facts Hair Edit has given us are written as facts.
 // Anything unknown is `null` and shows on the page as a visible placeholder.
 export const home = {
@@ -13,8 +14,8 @@ export const home = {
   // Demo image until Rishabh's portrait arrives: a Hair Edit stylist at work in the studio.
   ownerDemo: "/images/demo/stylist",
   otherLocations: null as string[] | null,
-  hours: null as string | null,
-  phone: null as string | null,
+  hours: site.hours as string | null,
+  phone: site.phone as string | null,
   // Hair Edit on Google Maps (directions and reviews).
   mapsUrl: "https://maps.app.goo.gl/NZA5se4B74iLKEAA8",
   googleReviewsUrl: "https://maps.app.goo.gl/NZA5se4B74iLKEAA8" as string | null,

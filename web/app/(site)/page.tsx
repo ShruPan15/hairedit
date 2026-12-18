@@ -234,7 +234,6 @@ export default async function Home() {
             <div className="h-actions">
               <a className="btn btn-olive" href={directions} target="_blank" rel="noopener"><Icon name="location" size={20} /> Directions</a>
             </div>
-            <p className="h-more-salons">Six more signature locations: {home.otherLocations?.join(", ") ?? <T v={TODO("locations to come")} />}</p>
           </div>
           <div className="h-map">
             <iframe src={mapEmbed} title="Map: Hair Edit, Vasna–Bhayli Main Road, Vadodara" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />

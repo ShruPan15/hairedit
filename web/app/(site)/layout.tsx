@@ -17,7 +17,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         ...(s.address ? { address: s.address } : {}), ...(s.phone ? { telephone: s.phone } : {}), ...(s.map_url ? { hasMap: s.map_url } : {}),
         openingHoursSpecification: s.hours.map((h) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: days[h.weekday], opens: h.opens, closes: h.closes })),
       }))
-    : { "@context": "https://schema.org", "@type": "HairSalon", name: "Hair Edit", currenciesAccepted: "INR" };
+    : { "@context": "https://schema.org", "@type": "HairSalon", name: "Hair Edit", currenciesAccepted: "INR", telephone: site.phone, openingHours: "Mo-Su 10:00-22:00" };
   return (
     <>
       <a href="#main" className="skip-link">Skip to content</a>
