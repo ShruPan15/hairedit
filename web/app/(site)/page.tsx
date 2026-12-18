@@ -53,6 +53,7 @@ export default async function Home() {
         <img src="/images/salon/studio-mirrors.webp" srcSet="/images/salon/studio-mirrors-sm.webp 800w, /images/salon/studio-mirrors.webp 1600w"
           sizes="100vw" width={1600} height={1197} fetchPriority="high"
           alt="The Hair Edit studio in Vadodara: arched mirrors and green styling chairs" />
+        <p className="h-banner-quote"><span>Love is in the Hair</span></p>
       </div>
 
       {/* ── Hero ── */}
@@ -84,7 +85,6 @@ export default async function Home() {
               sizes="(min-width: 900px) 460px, 78vw" width={880} height={1168} fetchPriority="high"
               alt="A woman with long, glossy brown hair with soft caramel tones, in warm window light" />
             <p className="h-seal h-seal-right"><span className="h-seal-ring" aria-hidden="true" /><span className="h-seal-top">A legacy of</span><strong>{home.legacyYears}</strong><span className="h-seal-bot">years</span></p>
-            <p className="h-arch-quote"><span>Love is in the</span> <strong>Hair</strong></p>
           </figure>
         </div>
       </section>

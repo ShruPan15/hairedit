@@ -367,3 +367,26 @@
 @media (max-width: 899px) { .h-visit .h-map { max-height: 200px; } }
 .h-qcard .h-stars { font: 400 1rem/1 var(--sans); margin: 0 0 .5rem; color: #8a6a1f; letter-spacing: .12em; font-size: 1rem; }
 .h-qsrc { color: var(--h-muted); font-weight: 400; }
+
+/* ── Round 11 ── */
+/* "Love is in the Hair" on the salon banner: one line, centred, romantic script, soft dissolve */
+.h-arch::after { content: none; }
+.h-banner::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 60% 45% at 50% 50%, rgba(28,20,12,.5), rgba(28,20,12,.12) 75%, rgba(28,20,12,0)); }
+.h-banner-quote { position: absolute; inset: 0; z-index: 1; margin: 0; display: grid; place-items: center; padding: 0 20px; pointer-events: none; }
+.h-banner-quote span { font: 400 clamp(2.4rem, 8.5vw, 7rem)/1.2 "Pinyon Script", cursive; color: #fff; white-space: nowrap;
+  text-shadow: 0 2px 18px rgba(0,0,0,.45), 0 1px 3px rgba(0,0,0,.35); }
+@media (prefers-reduced-motion: no-preference) {
+  .h-banner-quote span { animation: h-dissolve-script 8s ease-in-out infinite both; }
+}
+@keyframes h-dissolve-script {
+  0%   { opacity: 0; filter: blur(8px); transform: scale(1.03); }
+  18%  { opacity: 1; filter: blur(0); transform: none; }
+  72%  { opacity: 1; filter: blur(0); transform: none; }
+  92%, 100% { opacity: 0; filter: blur(8px); transform: scale(1.02); }
+}
+
+/* Legacy seal at the bottom right of the portrait */
+.h-arch .h-seal-right { top: auto; bottom: -20px; right: -40px; }
+@media (min-width: 900px) { .h-arch .h-seal-right { bottom: -28px; right: -60px; } }
+@media (max-width: 899px) { .h-arch { margin-bottom: 32px !important; } }
